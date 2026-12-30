@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perm Group Media — Strategic Communications</title>
+    <!-- Google Fonts: Inter (clean, professional) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for icons (professional, minimal) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #ffffff;
+            color: #1e2a41;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+        /* Navy primary */
+        :root {
+            --navy: #0b1e3a;
+            --navy-light: #1e3a5f;
+            --navy-soft: #2b4c7c;
+            --accent: #c7a14b; /* subtle gold, professional */
+            --gray-bg: #f4f7fc;
+            --text-dark: #0b1e3a;
+            --text-muted: #4a5c6e;
+        }
+        /* Header / Navigation */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.5rem 0;
+            border-bottom: 1px solid rgba(11, 30, 58, 0.08);
+        }
+        .logo {
+            font-weight: 700;
+            font-size: 1.6rem;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+        }
+        .logo span {
+            color: var(--accent);
+            font-weight: 500;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: var(--navy);
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: inherit;
+            transition: color 0.15s;
+        }
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        /* Hero */
+        .hero {
+            padding: 5rem 0 4rem;
+            background: linear-gradient(145deg, #ffffff 0%, #f9fcff 100%);
+            border-bottom: 1px solid rgba(11, 30, 58, 0.04);
+        }
+        .hero-content {
+            max-width: 780px;
+        }
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            letter-spacing: -0.03em;
+            line-height: 1.1;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 i {
+            color: var(--accent);
+            font-style: normal;
+            font-weight: 500;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+        }
+        .btn {
+            display: inline-block;
+            background: var(--navy);
+            color: white;
+            font-weight: 600;
+            padding: 0.9rem 2rem;
+            border-radius: 40px;
+            text-decoration: none;
+            letter-spacing: 0.01em;
+            transition: background 0.2s, transform 0.1s;
+            box-shadow: 0 6px 14px rgba(11, 30, 58, 0.08);
+        }
+        .btn:hover {
+            background: var(--navy-light);
+            transform: translateY(-1px);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--navy);
+            border: 1.5px solid var(--navy);
+            box-shadow: none;
+            margin-left: 1rem;
+        }
+        .btn-outline:hover {
+            background: var(--navy);
+            color: white;
+            border-color: var(--navy);
+        }
+        /* Section headings */
+        .section-heading {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+        /* Services */
+        .services {
+            padding: 5rem 0;
+            background: var(--gray-bg);
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .service-card {
+            background: white;
+            padding: 2rem 1.8rem;
+            border-radius: 24px;
+            box-shadow: 0 10px 25px rgba(11, 30, 58, 0.03);
+            border: 1px solid rgba(11, 30, 58, 0.03);
+            transition: all 0.25s;
+        }
+        .service-card:hover {
+            box-shadow: 0 20px 30px rgba(11, 30, 58, 0.06);
+            transform: translateY(-4px);
+        }
+        .service-icon {
+            font-size: 2.2rem;
+            color: var(--navy);
+            margin-bottom: 1.5rem;
+            background: #eef3fc;
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 16px;
+        }
+        .service-card h3 {
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--navy);
+        }
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.98rem;
+            line-height: 1.6;
+        }
+        /* Contact / footer */
+        .contact-section {
+            padding: 5rem 0 3rem;
+            background: white;
+        }
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            align-items: start;
+        }
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 1.8rem;
+            font-size: 1.05rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            color: var(--navy);
+            font-size: 1.05rem;
+        }
+        .contact-item i {
+            width: 28px;
+            color: var(--accent);
+            font-size: 1.3rem;
+        }
+        .contact-item a {
+            color: var(--navy);
+            text-decoration: none;
+            border-bottom: 1px dotted rgba(11, 30, 58, 0.2);
+        }
+        .contact-item a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+        .footer-bottom {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(11, 30, 58, 0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .footer-bottom .copyright i {
+            color: var(--navy);
+        }
+        /* Responsive */
+        @media (max-width: 900px) {
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .hero h1 {
+                font-size: 2.8rem;
+            }
+            .navbar {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+            .nav-links {
+                gap: 1.5rem;
+                flex-wrap: wrap;
+            }
+        }
+        @media (max-width: 550px) {
+            .container {
+                padding: 0 1.5rem;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .hero .btn {
+                display: block;
+                text-align: center;
+                margin-bottom: 1rem;
+            }
+            .btn-outline {
+                margin-left: 0;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 0.8rem;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <nav class="navbar">
+            <div class="logo">PERM GROUP <span>MEDIA</span></div>
+            <div class="nav-links">
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </div>
+        </nav>
+    </div>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Strategic communications <i>built on clarity.</i></h1>
+                <p>Perm Group Media helps brands and organisations tell their story with precision — from PR and content to digital presence and crisis management.</p>
+                <div>
+                    <a href="#contact" class="btn">Start a conversation</a>
+                    <a href="#services" class="btn btn-outline">Explore services</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services section -->
+    <section id="services" class="services">
+        <div class="container">
+            <div class="section-heading">What we do</div>
+            <div class="section-title">Tailored communications<br>for modern organisations.</div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h3>Public Relations</h3>
+                    <p>Media outreach, press releases, and narrative building that positions your brand as a trusted voice.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-pen-fancy"></i></div>
+                    <h3>Content & Storytelling</h3>
+                    <p>Editorial strategy, copywriting, and multimedia content designed to engage and convert.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                    <h3>Digital & Social</h3>
+                    <p>Social media management, campaigns, and analytics that drive measurable growth and reputation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact + footer -->
+    <section id="contact" class="contact-section">
+        <div class="container">
+            <div class="section-heading">Get in touch</div>
+            <div class="section-title">Let’s talk about your next move.</div>
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <p>Whether you need a full communications strategy or targeted support, we’re here to help. Reach out directly — we respond within one business day.</p>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:contact@permgroup.online">contact@permgroup.online</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:usamah.shah@permgroup.online">usamah.shah@permgroup.online</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <a href="tel:+918108567983">+91 81085 67983</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fab fa-whatsapp"></i>
+                        <a href="https://wa.me/918108567983" target="_blank">+91 81085 67983 (WhatsApp)</a>
+                    </div>
+                </div>
+                <div style="background: var(--gray-bg); padding: 2rem; border-radius: 24px;">
+                    <p style="font-weight: 600; font-size: 1.2rem; color: var(--navy); margin-bottom: 1rem;">Direct line</p>
+                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">For urgent inquiries, WhatsApp is the fastest way to reach us.</p>
+                    <a href="https://wa.me/918108567983" class="btn" style="background: var(--navy);">Message on WhatsApp</a>
+                </div>
+            </div>
+
+            <!-- Footer bottom -->
+            <div class="footer-bottom">
+                <div class="copyright">
+                    <i class="far fa-copyright"></i> 2025 Perm Group Media. All rights reserved.
+                </div>
+                <div>
+                    <i class="fas fa-map-pin" style="color: var(--accent); margin-right: 0.4rem;"></i> India
+                </div>
+            </div>
+        </div>
+    </section>
+</body>
+</html>
